@@ -1,0 +1,15 @@
+# Environnements virtuels et secrets (etape 3 du TP)
+.venv/
+venv/
+.env
+
+# Cache Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE et OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
