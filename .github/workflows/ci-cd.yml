@@ -118,8 +118,12 @@ jobs:
 
       - name: Metadonnees de l'image (version = commit Git)
         id: meta
+        env:
+          OWNER: ${{ github.repository_owner }}
         run: |
-          echo "image=ghcr.io/${{ github.repository_owner }}/$IMAGE_NAME" >> "$GITHUB_OUTPUT"
+          # GHCR exige un nom de depot en minuscules
+          OWNER_LC="${OWNER,,}"
+          echo "image=ghcr.io/${OWNER_LC}/$IMAGE_NAME" >> "$GITHUB_OUTPUT"
 
       - name: Construire et publier l'image versionnee
         id: push
