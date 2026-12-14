@@ -50,7 +50,8 @@ TICKETS = {
 @app.route("/health", methods=["GET"])
 def health():
     """Controle de disponibilite : doit repondre 200 tant que le service vit."""
-    return jsonify({"status": "ok"}), 200
+    # REGRESSION VOLONTAIRE (etape 8 du TP) : le service est casse
+    return jsonify({"status": "erreur interne"}), 500
 
 
 @app.route("/version", methods=["GET"])
